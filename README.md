@@ -26,3 +26,9 @@ Requires Android SDK 34 (`platforms;android-34`, `build-tools;34.0.0`) and
 JDK 21. Output: `~/workspace/BD-HP20-Remote.apk` (signed, targetSdk 34).
 
 Install on the phone, point the top edge at the player, tap POWER first.
+
+## Icon
+
+The launcher icon PNGs live in `res/mipmap-*/ic_launcher.png` after a local
+build. In this repo they are stored as base64 text in `icons/` and decoded
+by `build.sh`, because the GitHub upload used here cannot push binary files.

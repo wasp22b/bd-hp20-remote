@@ -5,6 +5,14 @@ BT=$SDK/build-tools/34.0.0
 PJ=~/workspace/bd-hp20-remote-minimal
 OUT=$PJ/out
 rm -rf $OUT && mkdir -p $OUT/classes $OUT/dex
+# Icons are stored as base64 in icons/ (GitHub push here cannot upload binary PNGs).
+# Decode them into res/ if missing.
+for d in mipmap-xxxhdpi mipmap-xxhdpi mipmap-xhdpi mipmap-hdpi mipmap-mdpi; do
+  if [ ! -f "$PJ/res/$d/ic_launcher.png" ] && [ -f "$PJ/icons/${d}_ic_launcher.png.b64" ]; then
+    mkdir -p "$PJ/res/$d"
+    base64 -d "$PJ/icons/${d}_ic_launcher.png.b64" > "$PJ/res/$d/ic_launcher.png"
+  fi
+done
 echo "javac..."
 javac -source 8 -target 8 -cp $SDK/platforms/android-34/android.jar -d $OUT/classes $PJ/src/com/sanu/bdhp20remote/MainActivity.java
 echo "d8..."
