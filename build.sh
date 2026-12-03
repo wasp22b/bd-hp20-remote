@@ -14,9 +14,9 @@ for d in mipmap-xxxhdpi mipmap-xxhdpi mipmap-xhdpi mipmap-hdpi mipmap-mdpi; do
   fi
 done
 echo "javac..."
-javac -source 8 -target 8 -cp $SDK/platforms/android-34/android.jar -d $OUT/classes $PJ/src/com/sanu/bdhp20remote/MainActivity.java
+javac -source 8 -target 8 -cp $SDK/platforms/android-34/android.jar -d $OUT/classes $PJ/src/com/wasp/bdhp20remote/MainActivity.java
 echo "d8..."
-$BT/d8 --min-api 24 --lib $SDK/platforms/android-34/android.jar --output $OUT/dex $OUT/classes/com/sanu/bdhp20remote/*.class
+$BT/d8 --min-api 24 --lib $SDK/platforms/android-34/android.jar --output $OUT/dex $OUT/classes/com/wasp/bdhp20remote/*.class
 echo "aapt2 compile..."
 $BT/aapt2 compile --dir $PJ/res -o $OUT/compiled.zip
 echo "aapt2 link..."

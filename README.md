@@ -4,7 +4,7 @@ A standalone Android remote for the Sharp BD-HP20 Blu-ray player, built for a
 phone with an IR blaster (tested on Oppo Find X8 Pro).
 
 - App name: **Sharp Remote**
-- Package: `com.sanu.bdhp20remote`
+- Package: `com.wasp.bdhp20remote`
 - Layout matches the original GA630PA remote (manual p.13): TV CONTROL,
   D-pad, A–D, AUDIO / ZOOM, playback on the flip cover, numbers under the
   cover.
